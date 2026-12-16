@@ -1,7 +1,6 @@
 # Direct dependencies, deliberately not pinned: every install gets the latest, so a break (or a fix) in any of them shows
 # at once.  The versions of the last passing run are in requirements-last-passed.txt.
 # Install with scripts/setup_env.sh (Linux/macOS) or scripts/setup_env.ps1 (Windows).
-# The libsed2 wheel is installed separately (see README / build.md).
 #
 # Roadrunner backend
 libroadrunner
@@ -16,6 +15,7 @@ sbml2cellml
 cobra
 pandas
 # Shared
+libsed2
 antimony
 h5py
 numpy
