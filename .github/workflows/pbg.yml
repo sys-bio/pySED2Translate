@@ -12,6 +12,7 @@
 name: pbg
 on:
   push:
+    branches: [develop, release]
     paths: ["pbg/**", "src/**", ".github/workflows/pbg.yml"]
   pull_request:
     paths: ["pbg/**", "src/**", ".github/workflows/pbg.yml"]
