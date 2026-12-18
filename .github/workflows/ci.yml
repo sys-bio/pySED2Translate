@@ -31,6 +31,18 @@ jobs:
           python-version: "3.13"
           cache: pip
 
+      # libcellml wheels link against libxml2.so.2, which Ubuntu 26.04 no longer ships (it has libxml2.so.16).
+      - name: Provide libxml2.so.2 on Linux
+        if: ${{ runner.os == 'Linux' }}
+        run: |
+          if ! ldconfig -p | grep -q 'libxml2\.so\.2 '; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libxml2-16
+            lib=$(ldconfig -p | awk '/libxml2\.so\.16 /{print $NF; exit}')
+            sudo ln -s "$lib" "$(dirname "$lib")/libxml2.so.2"
+            sudo ldconfig
+          fi
+
       - name: Install the simulators and libraries
         run: pip install -r requirements.txt
 
@@ -94,6 +106,18 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+
+      # libcellml wheels link against libxml2.so.2, which Ubuntu 26.04 no longer ships (it has libxml2.so.16).
+      - name: Provide libxml2.so.2 on Linux
+        if: ${{ runner.os == 'Linux' }}
+        run: |
+          if ! ldconfig -p | grep -q 'libxml2\.so\.2 '; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libxml2-16
+            lib=$(ldconfig -p | awk '/libxml2\.so\.16 /{print $NF; exit}')
+            sudo ln -s "$lib" "$(dirname "$lib")/libxml2.so.2"
+            sudo ldconfig
+          fi
 
       - run: pip install -r requirements.txt
 
