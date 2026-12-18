@@ -10,12 +10,12 @@ readme = "README.md"
 requires-python = ">=3.13"
 # The host (pysed2translate) and libsed2 are installed separately, as for the host itself (see the host README).
 dependencies = [
-    "process-bigraph==1.8.5",
-    "bigraph-schema==1.7.0",
+    "process-bigraph",
+    "bigraph-schema",
 ]
 
 [project.optional-dependencies]
-viva = ["viva-tellurium==0.1.2", "viva-copasi==0.1.2"]
+viva = ["viva-tellurium", "viva-copasi"]
 dev = ["pytest>=8"]
 
 [project.scripts]

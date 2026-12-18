@@ -31,6 +31,17 @@ jobs:
         with: { repository: sys-bio/sed2-test-suite, path: sed2-test-suite }
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      # libcellml wheels link against libxml2.so.2, which Ubuntu 26.04 no longer ships (it has libxml2.so.16).
+      - name: Provide libxml2.so.2 on Linux
+        if: ${{ runner.os == 'Linux' }}
+        run: |
+          if ! ldconfig -p | grep -q 'libxml2\.so\.2 '; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libxml2-16
+            lib=$(ldconfig -p | awk '/libxml2\.so\.16 /{print $NF; exit}')
+            sudo ln -s "$lib" "$(dirname "$lib")/libxml2.so.2"
+            sudo ldconfig
+          fi
       - name: host
         shell: bash
         env:
@@ -48,7 +59,7 @@ jobs:
       - name: target, host runtime only
         shell: bash
         run: |
-          pip install process-bigraph==1.8.5 bigraph-schema==1.7.0
+          pip install process-bigraph bigraph-schema
           pip install -e pbg --no-deps
           cd pbg && python -m pytest -q
       - name: target, with the community wrappers
