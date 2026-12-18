@@ -54,6 +54,7 @@ def plot2d(tr, plot_id: str, plot) -> None:
         c = plot.get_curves_item(cid)
         curves.append("{" + ", ".join([
             f"'id': {cid!r}", f"'position': {position}", f"'type': {_csv_arg(tr, c, 'curveType', 'string')}",
+            *([f"'name': {c.get_name()!r}"] if c.is_set_name() else []),
             f"'order': {_csv_arg(tr, c, 'order', 'int')}", f"'y_axis': {_csv_arg(tr, c, 'yAxis', 'string')}",
             f"'fields': {_fields(tr, c, _CURVE_FIELDS)}"]) + "}")
     options = _options(tr, plot, (("x", "xAxis"), ("y", "yAxis"), ("right", "rightYAxis")))
