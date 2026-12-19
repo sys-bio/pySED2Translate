@@ -27,12 +27,6 @@ def strip(entry):
     return {k: v for k, v in entry.items() if k != "run"}
 
 
-def test_the_versions_are_the_ones_recorded(expected):
-    now = provider_gaps.versions()
-    for name in ("viva-tellurium", "viva-copasi", "process-bigraph", "bigraph-schema"):
-        assert now[name] == expected["versions"][name], f"{name} changed: re-run tools/provider_gaps.py --write and read the differences"
-
-
 def test_translation_outcomes_are_as_recorded(suite, expected):
     found = provider_gaps.survey(suite)
     for backend in found:

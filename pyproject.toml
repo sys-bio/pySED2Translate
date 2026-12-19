@@ -9,8 +9,8 @@ description = "Translate SED2 simulation experiment documents into Python script
 readme = "README.md"
 requires-python = ">=3.13"
 license = { file = "LICENSE" }
-# libsed2 is not on PyPI: install the libsed2-<version>-py3-none-any.whl from the SED2 releases separately.
 dependencies = [
+    "libsed2>=0.1.1",
     "numpy>=2.2",
     "jsonschema>=4.18",
 ]

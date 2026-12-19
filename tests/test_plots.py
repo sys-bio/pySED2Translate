@@ -139,6 +139,14 @@ def figure(out, name):
     return json.loads((out / name).read_text())
 
 
+def test_plot2d_curve_labels_use_name_then_id(tmp_path):
+    outputs = {"p": {"_type": "plot2D", "legend": True,
+                     "curves": {"a": curve(name="A (k=1)"), "b": curve(), "c": curve(name="")}}}
+    _, out = run(tmp_path, outputs)
+    assert [t["name"] for t in figure(out, "doc.p.plotly.json")["data"]] == ["A (k=1)", "b", "c"]
+    assert list(results_io.read_plot2d_csv(str(out / "doc.p_as_data.csv")).columns)[:2] == ["a.x", "a.y"]
+
+
 def test_plot2d_plotly_figure(tmp_path):
     consts = dict(CONSTANTS, third=[0.1234567890123456789, 1, 2, 3], withnan=[1, "nan", "inf", 4])
     outputs = {"p": {"_type": "plot2D", "legend": True, "width": 400, "height": 300,
