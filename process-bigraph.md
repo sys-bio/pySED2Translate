@@ -456,7 +456,7 @@ Rejected alternatives:
 
 ### 3.10 Running a generated document
 
-Needs the `pysed2translate-pbg` package (its own dependencies: `process-bigraph==1.8.5`, `bigraph-schema==1.7.0`, and,
+Needs the `pysed2translate-pbg` package (its own dependencies: `process-bigraph`, `bigraph-schema` (not pinned), and,
 for the `viva` provider, the wrappers) and the simulator.  `process_bigraph.run_composite` can run the file; a small
 runner in engine `v1` adds what that command does not know: exit status 11 and the manifest.  It builds a
 `Context(input_dir, output_dir, prefix)` from `runtime/context.py` (through `host.py`), calls `Composite(doc).run(0.0)`,

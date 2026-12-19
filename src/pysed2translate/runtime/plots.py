@@ -183,7 +183,7 @@ def plot2d_figure(plot_id: str, curves: list, options: dict) -> dict:
     traces: list = []
     for c in _ordered(curves):
         f = {k: _values(v) for k, v in c["fields"].items()}
-        kind, name = c["type"], c["id"]
+        kind, name = c["type"], c.get("name") or c["id"]
         x, y = f.get("x"), f.get("y")
         side = {"yaxis": "y2"} if c.get("y_axis") == "right" else {}
         meta = {"curveType": kind}
@@ -310,7 +310,7 @@ def _draw2d(path: str, curves: list, options: dict) -> None:
     for c in _ordered(curves):
         target = right if (c.get("y_axis") == "right" and right is not None) else ax
         f = {k: _array(v) for k, v in c["fields"].items()}
-        x, y, kind, label = f.get("x"), f.get("y"), c["type"], c["id"]
+        x, y, kind, label = f.get("x"), f.get("y"), c["type"], c.get("name") or c["id"]
         if kind in ("bar", "barStacked", "horizontalBar", "horizontalBarStacked"):
             horizontal = kind.startswith("horizontal")
             base = stack.get((kind, id(target)), np.zeros(len(y))) if kind.endswith("Stacked") else None
